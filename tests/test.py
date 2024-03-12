@@ -1,37 +1,37 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
-from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import NoSuchElementException, TimeoutException
 import time
-from pytube import YouTube
 
-url = "https://www.youtube.com/watch?v=-iaSs5pt5mM&list=PLsOoDQgfBdd3rEtl2weVQ6XnQN421ODzq&index=10"
+def accept_cookies(driver):
+    if 'consent.youtube.com' in driver.current_url:
+        try:
+            accept_button = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[contains(.,'Tout accepter')]")))
+            accept_button.click()
+        except Exception as e:
+            print(f"Erreur lors de la tentative de clic sur le bouton 'Tout accepter': {e}")
+    else:
+        try:
+            accept_button_xpath = '//button[@aria-label="Accepter l\'utilisation de cookies et d\'autres données aux fins décrites"]'
+            accept_button = wait.until(EC.presence_of_element_located((By.XPATH, accept_button_xpath)))
+            if accept_button:
+                accept_button.click()
+        except Exception as e:
+            print(f"Erreur lors de la tentative de clic sur le bouton 'Tout accepter': {e}")
 
-chrome_profile_path = r'C:\Users\msoub\AppData\Local\Google\Chrome\User Data'
-chrome_options = Options()
-# chrome_options.add_argument(f"user-data-dir={chrome_profile_path}")
-# chrome_options.add_argument("--profile-directory=Default")
+driver = webdriver.Chrome()
 
-driver = webdriver.Chrome(options=chrome_options)
+# Navigation vers YouTube
+driver.get("https://www.youtube.com")
+# Attente pour le chargement de la page et l'apparition du bouton de consentement
+wait = WebDriverWait(driver, 10)
+accept_cookies(driver)
 
-driver.get(url)
 
-time.sleep(5)
 
-WebDriverWait(driver, 10).until(EC.presence_of_element_located((By.XPATH, "//span[contains(text(), 'Tout accepter')]")))
-driver.find_element("xpath", "//span[contains(text(), 'Tout accepter')]").click()
 
-# show_description = WebDriverWait(driver, 20).until(
-#         EC.element_to_be_clickable((By.XPATH, "//tp-yt-paper-button[@id='expand']"))
-#     )
-
-# show_description.click()
-
-time.sleep(20)
-
+# Ajoutez votre code de navigation ou d'interaction avec YouTube ici
+time.sleep(30)
+# N'oubliez pas de fermer le navigateur à la fin de vos opérations
 driver.quit()
