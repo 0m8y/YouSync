@@ -1,3 +1,4 @@
+from core.central_manager import Platform
 import customtkinter, os, re, threading
 from tkinter import filedialog
 from PIL import Image, ImageTk, ImageOps
@@ -92,7 +93,7 @@ class NewYoutubePlaylist(customtkinter.CTkFrame):
         else:
             def add_and_load():
                 self.notification_manager.show_notification("Adding playlist...")
-                self.parent_app.central_manager.add_playlist(url, path)
+                self.parent_app.central_manager.add_playlist(url, path, Platform.YOUTUBE)
                 self.notification_manager.show_notification("The playlist has been added!")
                 self.parent_app.playlists_page.reload()
                 self.parent_app.playlists_page.load_playlists()
